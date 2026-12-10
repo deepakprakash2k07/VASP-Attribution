@@ -1,0 +1,8 @@
+﻿{
+  "transaction": {
+    "sender": "0x21a31ee1afc51d94c2efccaa2092ad1028285549",
+    "recipient": "0xf977814e90da44bfa03b6295a0616a897441acec",
+    "value": "2500000000000000000",
+    "time": "2026-09-05 08:00:00"
+  }
+}

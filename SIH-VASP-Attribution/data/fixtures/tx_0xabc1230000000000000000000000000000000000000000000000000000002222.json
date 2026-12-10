@@ -1,0 +1,8 @@
+﻿{
+  "transaction": {
+    "sender": "0xdef456intermediary0000000000000000000002",
+    "recipient": "0x21a31ee1afc51d94c2efccaa2092ad1028285549",
+    "value": "800000000000000000",
+    "time": "2026-09-08 12:00:00"
+  }
+}

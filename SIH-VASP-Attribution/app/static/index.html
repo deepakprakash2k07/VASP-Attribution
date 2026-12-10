@@ -1,0 +1,131 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TraceLink | VASP Attribution</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="brand"><span>↗</span> TraceLink</div>
+      <p>SIH 2026 · Ethereum Graph-Matcher Prototype</p>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Evidence-based VASP attribution</p>
+      <h1>Investigate unknown Ethereum wallets with <em>graph intelligence.</em></h1>
+      <p>Builds a real transaction graph and matches hop-by-hop against a labeled VASP cluster database. Results are investigation leads, never proof of ownership.</p>
+    </section>
+
+    <section class="search-card">
+      <form id="analysis-form">
+        <label for="address">Ethereum wallet address</label>
+        <div class="search-row">
+          <input id="address" required minlength="40" maxlength="42"
+                 placeholder="0x… Ethereum address" />
+          <select id="network" disabled title="Currently Ethereum only">
+            <option value="Ethereum" selected>Ethereum</option>
+          </select>
+          <button type="submit">Analyze wallet →</button>
+        </div>
+      </form>
+
+      <div class="preset-row">
+        <span class="preset-label">Held-out test wallets:</span>
+        <button class="preset" data-addr="0x21a31ee1afc51d94c2efccaa2092ad1028285549">Binance 15 (held-out)</button>
+        <button class="preset" data-addr="0x28c6c06298d514db089934071355e5743bf21d60">Binance 14 (held-out)</button>
+        <button class="preset" data-addr="0xdfd5293d8e347dfe59e90efd55b2956a1343963d">Binance 16 (held-out)</button>
+        <button class="preset" data-addr="0xa910f92acdaf488fa6ef02174fb86208ad7722ba">Coinbase (held-out)</button>
+        <button class="preset" data-addr="0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45">Uniswap Router (negative)</button>
+      </div>
+    </section>
+
+    <p id="loading" class="loading hidden">Building transaction graph and matching against VASP cluster database…</p>
+
+    <section id="results" class="hidden">
+      <div class="title-row">
+        <div>
+          <p class="eyebrow">Attribution result</p>
+          <h2>Graph-matched VASP intelligence</h2>
+        </div>
+        <div class="header-btns">
+          <button id="eval-btn" class="btn-secondary">Run evaluation benchmark</button>
+          <button id="export">Download case brief</button>
+        </div>
+      </div>
+
+      <!-- Main result card -->
+      <article class="result-card">
+        <div>
+          <p class="label">Probable VASP</p>
+          <h3 id="vasp-name"></h3>
+          <p id="vasp-category"></p>
+        </div>
+        <div>
+          <p class="label">Attribution confidence</p>
+          <strong id="confidence"></strong>
+          <div class="meter"><i id="meter"></i></div>
+        </div>
+        <div>
+          <span class="pill" id="attribution-pill">Probable association only</span>
+          <p id="verdict"></p>
+        </div>
+      </article>
+
+      <!-- Evidence + graph -->
+      <div class="grid">
+        <article class="panel">
+          <h3>Evidence signals</h3>
+          <div id="evidence"></div>
+        </article>
+        <article class="panel">
+          <h3>Transaction network</h3>
+          <iframe id="graph" title="Transaction network visualization"></iframe>
+        </article>
+      </div>
+
+      <!-- Path breakdown -->
+      <article class="panel" id="paths-panel">
+        <h3>Graph path breakdown</h3>
+        <div id="paths"></div>
+      </article>
+
+      <!-- Candidates + risk -->
+      <div class="grid">
+        <article class="panel">
+          <h3>Candidate VASPs (scored)</h3>
+          <div id="candidates"></div>
+        </article>
+        <article class="panel">
+          <h3>Risk context</h3>
+          <div class="risk">
+            <strong id="risk-score"></strong>
+            <div><b id="risk-label"></b><p>Exposure score. Review with an analyst before taking action.</p></div>
+          </div>
+          <div id="tags" class="tags"></div>
+        </article>
+      </div>
+
+      <p class="notice">⚠ Confidence measures the strength of the entity association, not verified ownership or a legal conclusion. This result is a probable association only and must be reviewed by a qualified analyst.</p>
+    </section>
+
+    <!-- Evaluation modal -->
+    <div id="eval-modal" class="modal hidden">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <h3>Evaluation benchmark</h3>
+          <button id="eval-close">✕</button>
+        </div>
+        <p id="eval-loading" class="loading">Running held-out evaluation suite…</p>
+        <div id="eval-content" class="hidden">
+          <div class="eval-metrics" id="eval-metrics"></div>
+          <div id="eval-table"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
