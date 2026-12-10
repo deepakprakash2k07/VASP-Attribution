@@ -12,6 +12,13 @@ Identifying the service provider associated with an unknown cryptocurrency walle
 
 This project addresses the challenge by analyzing transaction patterns, wallet relationships, and available blockchain intelligence data to identify the nearest potential VASP.
 
+
+## System Architecture
+
+The following diagram illustrates the project structure and the interaction between its major components.
+
+![System Architecture](images/architecture-diagram.png)
+
 ## Key Features
 
 - Unknown cryptocurrency wallet analysis.
